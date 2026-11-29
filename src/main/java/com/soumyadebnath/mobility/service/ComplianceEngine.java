@@ -149,6 +149,62 @@ public class ComplianceEngine {
             ));
         }
 
+        // Modular Country Pack Evaluation (United States CBP / IRS / USCIS)
+        if ("US".equalsIgnoreCase(trip.destinationCountry())) {
+            List<CountryRule> usRules = packRegistry.getRules("US");
+            docs.add("United States Mobility & Tax Compliance Dossier");
+
+            // Evaluate CBP ESTA 90-day Visa Waiver rule
+            if (trip.durationDays() <= 90) {
+                actions.add(new NextAction(
+                    "CBP ESTA visa waiver travel authorization",
+                    "Under CBP rules (https://www.cbp.gov/travel/international-visitors/visa-waiver-program), eligible travelers under the Visa Waiver Program can visit the US for business/tourism up to 90 days without a visa.",
+                    "ESTA clearance",
+                    "Visa & immigration",
+                    "TRAVELER",
+                    start.minusDays(7),
+                    false,
+                    "US_ESTA_WAIVER"
+                ));
+            } else {
+                actions.add(new NextAction(
+                    "US consular visa / B-1 business visitor application",
+                    "Stays exceeding 90 days cannot use the Visa Waiver Program and require a formal B-1 Business Visitor visa or employment authorization (https://www.uscis.gov/working-in-the-united-states/temporary-visitors-for-business/b-1-temporary-business-visitor).",
+                    "B-1 visa review",
+                    "Visa & immigration",
+                    "HR",
+                    start.minusDays(45),
+                    true,
+                    "US_B1_VISA_REVIEW"
+                ));
+            }
+
+            // Evaluate IRS Substantial Presence Test (183-day threshold)
+            if (trip.durationDays() > 183) {
+                actions.add(new NextAction(
+                    "IRS Substantial Presence Test residency review",
+                    "A stay of " + trip.durationDays() + " days exceeds the 183-day threshold, creating US resident alien tax status under the IRS Substantial Presence Test (https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test).",
+                    "IRS substantial presence",
+                    "Wage tax",
+                    "HR",
+                    start.minusDays(30),
+                    true,
+                    "US_IRS_TAX_REVIEW"
+                ));
+            } else {
+                actions.add(new NextAction(
+                    "IRS non-resident alien short-term status",
+                    "Trip duration under 183 days satisfies short-term presence guidelines under the IRS Substantial Presence Test (https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test).",
+                    "IRS presence check",
+                    "Tax exemption",
+                    "SYSTEM",
+                    start,
+                    false,
+                    "US_IRS_EXEMPT"
+                ));
+            }
+        }
+
         if (peRisk) {
             actions.add(new NextAction(
                 "Permanent-establishment review",

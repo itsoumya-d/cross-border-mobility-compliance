@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locked_at": "2026-11-28",
+  "locked_at": "2026-11-29",
   "disclaimer": "Not legal or tax advice - check the official source.",
   "sources": [
     {
@@ -20,6 +20,24 @@
       "name": "Inland Revenue Authority of Singapore - Individual Income Tax Rates and Non-Resident Rules",
       "source_url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates",
       "checked_on": "2026-11-28"
+    },
+    {
+      "country": "US",
+      "name": "U.S. Customs and Border Protection - Visa Waiver Program (ESTA)",
+      "source_url": "https://www.cbp.gov/travel/international-visitors/visa-waiver-program",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "country": "US",
+      "name": "Internal Revenue Service - Substantial Presence Test",
+      "source_url": "https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "country": "US",
+      "name": "U.S. Citizenship and Immigration Services - B-1 Temporary Business Visitor",
+      "source_url": "https://www.uscis.gov/working-in-the-united-states/temporary-visitors-for-business/b-1-temporary-business-visitor",
+      "checked_on": "2026-11-29"
     }
   ]
 }

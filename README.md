@@ -14,6 +14,7 @@ A production-oriented reference for global-mobility compliance: A1 / Certificate
 | Country | Code | Key Authorities & Frameworks Covered | Rules As Of |
 |---|---|---|---|
 | Singapore | SG | Ministry of Manpower (MOM) Employment Pass (SGD 5,600/mo), COMPASS Framework (40 pts), IRAS 60-day short-term tax exemption | 2026-11-28 |
+| United States | US | U.S. Customs and Border Protection (CBP ESTA 90-day waiver), Internal Revenue Service (IRS 183-day Substantial Presence Test), USCIS B-1 Business Visitor (180 days) | 2026-11-29 |
 | European Union & EEA | DE, FR, NL, ES, IT, etc. | A1 / Certificate of Coverage (Regulation (EC) 883/2004), Posted Worker Notification (Directive 96/71/EC) | 2026-11-28 |
 
 ### Not covered yet
