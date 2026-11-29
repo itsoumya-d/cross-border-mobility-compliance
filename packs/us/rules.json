@@ -1,0 +1,42 @@
+{
+  "country": "US",
+  "country_name": "United States",
+  "regulatory_authorities": [
+    "U.S. Customs and Border Protection (CBP)",
+    "Internal Revenue Service (IRS)",
+    "U.S. Citizenship and Immigration Services (USCIS)"
+  ],
+  "rules_as_of": "2026-11-29",
+  "rules": [
+    {
+      "id": "US-CBP-ESTA-DAYS-001",
+      "decision": "Visa Waiver Program (ESTA) maximum duration of stay",
+      "metric": "max_visa_waiver_stay_days",
+      "threshold_value": 90.0,
+      "category": "immigration_visa_waiver",
+      "source_url": "https://www.cbp.gov/travel/international-visitors/visa-waiver-program",
+      "checked_on": "2026-11-29",
+      "description": "Travelers entering under the Visa Waiver Program (ESTA) are permitted a maximum stay of 90 days with no extensions or change of status permitted."
+    },
+    {
+      "id": "US-IRS-SUBSTANTIAL-PRESENCE-002",
+      "decision": "Substantial Presence Test threshold for US tax residency",
+      "metric": "substantial_presence_days_threshold",
+      "threshold_value": 183.0,
+      "category": "tax_exposure",
+      "source_url": "https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test",
+      "checked_on": "2026-11-29",
+      "description": "An individual meeting the 31-day current year and 183-day three-year weighted formula becomes subject to US worldwide taxation as a resident alien."
+    },
+    {
+      "id": "US-USCIS-B1-VISITOR-STAY-003",
+      "decision": "B-1 Temporary Business Visitor initial admission stay ceiling",
+      "metric": "max_b1_initial_admission_days",
+      "threshold_value": 180.0,
+      "category": "immigration_business_visitor",
+      "source_url": "https://www.uscis.gov/working-in-the-united-states/temporary-visitors-for-business/b-1-temporary-business-visitor",
+      "checked_on": "2026-11-29",
+      "description": "B-1 temporary business visitors are admitted for an initial period of up to 180 days (6 months) for permitted commercial consultations and negotiations."
+    }
+  ]
+}
