@@ -1,0 +1,41 @@
+{
+  "country": "CA",
+  "country_name": "Canada",
+  "regulatory_authorities": [
+    "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "Canada Revenue Agency (CRA)"
+  ],
+  "rules_as_of": "2026-12-01",
+  "rules": [
+    {
+      "id": "CA-IRCC-ETA-DAYS-001",
+      "decision": "eTA visitor maximum stay duration without extension",
+      "metric": "max_eta_stay_days",
+      "threshold_value": 180.0,
+      "category": "immigration_visitor",
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+      "checked_on": "2026-12-01",
+      "description": "Visa-exempt foreign nationals entering on an Electronic Travel Authorization (eTA) can stay up to 6 months (180 days) as standard visitor admission."
+    },
+    {
+      "id": "CA-CRA-DEEMED-RESIDENT-002",
+      "decision": "CRA deemed resident tax presence threshold",
+      "metric": "cra_deemed_residency_days",
+      "threshold_value": 183.0,
+      "category": "tax_exposure",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html",
+      "checked_on": "2026-12-01",
+      "description": "Under Income Tax Act subsection 250(1)(a), sojourning in Canada for 183 days or more in a calendar year results in deemed tax residency."
+    },
+    {
+      "id": "CA-IRCC-BUSINESS-VISITOR-003",
+      "decision": "IRPR Section 186(a) business visitor work permit exemption",
+      "metric": "max_business_visitor_unpermitted_days",
+      "threshold_value": 180.0,
+      "category": "immigration_business_visitor",
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/work-without-permit/business-visitors.html",
+      "checked_on": "2026-12-01",
+      "description": "Business visitors entering for commercial meetings, sales negotiations, or board conferences without entering Canadian labor market are exempt from work permits."
+    }
+  ]
+}
