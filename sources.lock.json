@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locked_at": "2026-11-29",
+  "locked_at": "2026-12-01",
   "disclaimer": "Not legal or tax advice - check the official source.",
   "sources": [
     {
@@ -38,6 +38,24 @@
       "name": "U.S. Citizenship and Immigration Services - B-1 Temporary Business Visitor",
       "source_url": "https://www.uscis.gov/working-in-the-united-states/temporary-visitors-for-business/b-1-temporary-business-visitor",
       "checked_on": "2026-11-29"
+    },
+    {
+      "country": "CA",
+      "name": "Immigration, Refugees and Citizenship Canada - Electronic Travel Authorization (eTA)",
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "country": "CA",
+      "name": "Canada Revenue Agency - Determining your residency status and 183-day deemed residency rule",
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "country": "CA",
+      "name": "Immigration, Refugees and Citizenship Canada - Business visitors under IRPR Section 186(a)",
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/work-without-permit/business-visitors.html",
+      "checked_on": "2026-12-01"
     }
   ]
 }

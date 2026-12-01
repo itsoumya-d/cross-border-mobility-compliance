@@ -205,6 +205,62 @@ public class ComplianceEngine {
             }
         }
 
+        // Modular Country Pack Evaluation (Canada IRCC / CRA)
+        if ("CA".equalsIgnoreCase(trip.destinationCountry())) {
+            List<CountryRule> caRules = packRegistry.getRules("CA");
+            docs.add("Canada Mobility & Tax Compliance Dossier");
+
+            // Evaluate IRCC eTA 180-day visitor stay rule
+            if (trip.durationDays() <= 180) {
+                actions.add(new NextAction(
+                    "IRCC eTA travel authorization clearance",
+                    "Under IRCC regulations (https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html), visa-exempt foreign nationals entering on an Electronic Travel Authorization can visit Canada for up to 180 days (6 months).",
+                    "eTA clearance",
+                    "Visa & immigration",
+                    "TRAVELER",
+                    start.minusDays(7),
+                    false,
+                    "CA_ETA_CLEARANCE"
+                ));
+            } else {
+                actions.add(new NextAction(
+                    "Canada formal work permit / consular visa application",
+                    "Stays exceeding 180 days cannot rely on standard visitor status and require a formal work permit or consular visa review (https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html).",
+                    "Work permit review",
+                    "Visa & immigration",
+                    "HR",
+                    start.minusDays(45),
+                    true,
+                    "CA_WORK_PERMIT_REVIEW"
+                ));
+            }
+
+            // Evaluate CRA Deemed Residency (183-day threshold)
+            if (trip.durationDays() > 183) {
+                actions.add(new NextAction(
+                    "CRA Deemed Resident tax exposure review",
+                    "A stay of " + trip.durationDays() + " days exceeds the 183-day threshold, creating Canadian deemed tax residency under Income Tax Act subsection 250(1)(a) (https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html).",
+                    "CRA deemed residency",
+                    "Wage tax",
+                    "HR",
+                    start.minusDays(30),
+                    true,
+                    "CA_CRA_DEEMED_RESIDENCY_REVIEW"
+                ));
+            } else {
+                actions.add(new NextAction(
+                    "CRA non-resident short-term sojourn status",
+                    "Trip duration under 183 days satisfies non-resident sojourner guidelines under Canada Revenue Agency rules (https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html).",
+                    "CRA non-resident check",
+                    "Tax exemption",
+                    "SYSTEM",
+                    start,
+                    false,
+                    "CA_CRA_NON_RESIDENT"
+                ));
+            }
+        }
+
         if (peRisk) {
             actions.add(new NextAction(
                 "Permanent-establishment review",
