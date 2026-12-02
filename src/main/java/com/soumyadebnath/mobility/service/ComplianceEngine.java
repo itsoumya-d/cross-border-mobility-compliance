@@ -26,7 +26,7 @@ public class ComplianceEngine {
         "DE", "FR", "NL", "ES", "IT", "BE", "AT", "PL", "PT", "SE", "CH", "NO", "IE", "DK", "FI", "CZ", "HU", "LU", "BG", "HR", "RO", "SK", "SI", "LT", "LV", "EE", "MT", "CY", "GR", "GB"
     );
 
-    private static final Set<String> VISA_DESTINATIONS = Set.of("US", "GB", "AE", "SG", "IN", "AU", "CA");
+    private static final Set<String> VISA_DESTINATIONS = Set.of("US", "GB", "AE", "SG", "IN", "AU", "CA", "NZ");
 
     private final CountryPackRegistry packRegistry;
 
@@ -261,6 +261,10 @@ public class ComplianceEngine {
             }
         }
 
+        if ("NZ".equalsIgnoreCase(trip.destinationCountry())) {
+            assessNewZealand(trip, start, docs, actions);
+        }
+
         if (peRisk) {
             actions.add(new NextAction(
                 "Permanent-establishment review",
@@ -304,5 +308,82 @@ public class ComplianceEngine {
 
     public CountryPackRegistry getPackRegistry() {
         return packRegistry;
+    }
+
+    private void assessNewZealand(Trip trip, LocalDate start, List<String> docs, List<NextAction> actions) {
+        List<CountryRule> nzRules = packRegistry.getRules("NZ");
+        docs.add("New Zealand Mobility & Tax Compliance Dossier");
+
+        double visitorLimit = ruleThreshold(nzRules, "NZ-INZ-BUSINESS-VISITOR-001");
+        if (trip.durationDays() <= visitorLimit) {
+            actions.add(new NextAction(
+                "INZ Business Visitor Visa clearance",
+                "Visits up to " + Math.round(visitorLimit) + " days (3 months in 1 year) for acceptable business reasons fall under INZ Business Visitor rules (https://www.immigration.govt.nz/visas/business-visitor-visa/).",
+                "Business visitor clearance",
+                "Visa & immigration",
+                "TRAVELER",
+                start.minusDays(7),
+                false,
+                "NZ_BUSINESS_VISITOR"
+            ));
+        } else {
+            actions.add(new NextAction(
+                "INZ Accredited Employer Work Visa (AEWV) sponsorship review",
+                "Stays exceeding " + Math.round(visitorLimit) + " days require employer-sponsored work authorization such as the Accredited Employer Work Visa (https://www.immigration.govt.nz/visas/accredited-employer-work-visa/).",
+                "AEWV sponsorship review",
+                "Visa & immigration",
+                "HR",
+                start.minusDays(35),
+                true,
+                "NZ_AEWV_SPONSORSHIP_REVIEW"
+            ));
+        }
+
+        double exemptLimit = ruleThreshold(nzRules, "NZ-IRD-92-DAY-EXEMPT-002");
+        if (trip.durationDays() <= exemptLimit) {
+            actions.add(new NextAction(
+                "IRD 92-day non-resident employee exemption",
+                "Non-resident employees present for up to " + Math.round(exemptLimit) + " days in any 12-month period for an overseas employer remain exempt under IRD short-stay rules (https://www.ird.govt.nz/roles/non-residents/non-resident-employees).",
+                "IRD 92-day exemption",
+                "Tax exemption",
+                "SYSTEM",
+                start,
+                false,
+                "NZ_IRD_92_EXEMPT"
+            ));
+        } else {
+            actions.add(new NextAction(
+                "IRD short-stay exemption exceeded review",
+                "Presence exceeding " + Math.round(exemptLimit) + " days in a 12-month period requires Double Taxation Agreement or PAYE withholding review under IRD rules (https://www.ird.govt.nz/roles/non-residents/non-resident-employees).",
+                "IRD withholding review",
+                "Wage tax",
+                "HR",
+                start.minusDays(21),
+                true,
+                "NZ_IRD_SHORT_STAY_REVIEW"
+            ));
+        }
+
+        double taxResLimit = ruleThreshold(nzRules, "NZ-IRD-183-DAY-RESIDENT-003");
+        if (trip.durationDays() > taxResLimit) {
+            actions.add(new NextAction(
+                "IRD 183-day tax residency review",
+                "Presence exceeding " + Math.round(taxResLimit) + " days in any 12-month period triggers New Zealand tax residency backdated to day one unless exempt as a non-resident visitor (https://www.ird.govt.nz/international-tax/individuals/tax-residency-status-for-individuals).",
+                "IRD 183-day residency",
+                "Wage tax",
+                "HR",
+                start.minusDays(30),
+                true,
+                "NZ_IRD_RESIDENCY_REVIEW"
+            ));
+        }
+    }
+
+    private static double ruleThreshold(List<CountryRule> rules, String ruleId) {
+        return rules.stream()
+            .filter(r -> ruleId.equals(r.id()))
+            .findFirst()
+            .orElseThrow(() -> new IllegalStateException("Missing required rule: " + ruleId))
+            .thresholdValue();
     }
 }
