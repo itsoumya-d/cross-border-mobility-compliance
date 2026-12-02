@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locked_at": "2026-12-01",
+  "locked_at": "2026-12-02",
   "disclaimer": "Not legal or tax advice - check the official source.",
   "sources": [
     {
@@ -56,6 +56,30 @@
       "name": "Immigration, Refugees and Citizenship Canada - Business visitors under IRPR Section 186(a)",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/work-without-permit/business-visitors.html",
       "checked_on": "2026-12-01"
+    },
+    {
+      "country": "NZ",
+      "name": "Immigration New Zealand - Business Visitor Visa",
+      "source_url": "https://www.immigration.govt.nz/visas/business-visitor-visa/",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "country": "NZ",
+      "name": "Immigration New Zealand - Accredited Employer Work Visa (AEWV)",
+      "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "country": "NZ",
+      "name": "Inland Revenue - Non-resident employees (92-day and 275-day rules)",
+      "source_url": "https://www.ird.govt.nz/roles/non-residents/non-resident-employees",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "country": "NZ",
+      "name": "Inland Revenue - Tax residency status for individuals (183-day rule)",
+      "source_url": "https://www.ird.govt.nz/international-tax/individuals/tax-residency-status-for-individuals",
+      "checked_on": "2026-12-02"
     }
   ]
 }

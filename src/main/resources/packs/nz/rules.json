@@ -1,0 +1,41 @@
+{
+  "country": "NZ",
+  "country_name": "New Zealand",
+  "regulatory_authorities": [
+    "Immigration New Zealand (INZ)",
+    "Inland Revenue (IRD)"
+  ],
+  "rules_as_of": "2026-12-02",
+  "rules": [
+    {
+      "id": "NZ-INZ-BUSINESS-VISITOR-001",
+      "decision": "Business Visitor Visa maximum stay before formal work visa (AEWV) sponsorship required",
+      "metric": "max_business_visitor_stay_days",
+      "threshold_value": 90.0,
+      "category": "immigration_business_visitor",
+      "source_url": "https://www.immigration.govt.nz/visas/business-visitor-visa/",
+      "checked_on": "2026-12-02",
+      "description": "Business visitors may enter New Zealand for acceptable business reasons for up to 3 months (90 days) in 1 year; work beyond 90 days requires an employer-sponsored work visa such as the Accredited Employer Work Visa (AEWV, https://www.immigration.govt.nz/visas/accredited-employer-work-visa/)."
+    },
+    {
+      "id": "NZ-IRD-92-DAY-EXEMPT-002",
+      "decision": "IRD 92-day non-resident employee short-term income tax exemption limit",
+      "metric": "ird_non_resident_employee_exempt_days",
+      "threshold_value": 92.0,
+      "category": "tax_exemption",
+      "source_url": "https://www.ird.govt.nz/roles/non-residents/non-resident-employees",
+      "checked_on": "2026-12-02",
+      "description": "A non-resident employed by a non-resident employer performing professional or personal services in New Zealand is exempt on New Zealand-sourced income if present no more than 92 days in any 12-month period and taxable in their home country."
+    },
+    {
+      "id": "NZ-IRD-183-DAY-RESIDENT-003",
+      "decision": "IRD 183-day presence threshold establishing New Zealand tax residency",
+      "metric": "ird_tax_residency_days",
+      "threshold_value": 183.0,
+      "category": "tax_exposure",
+      "source_url": "https://www.ird.govt.nz/international-tax/individuals/tax-residency-status-for-individuals",
+      "checked_on": "2026-12-02",
+      "description": "Presence in New Zealand for more than 183 days in any 12-month period establishes New Zealand tax residency backdated to the first day of presence, unless qualifying for the non-resident visitor exception."
+    }
+  ]
+}
