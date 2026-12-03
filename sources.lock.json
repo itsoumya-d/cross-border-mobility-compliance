@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locked_at": "2026-12-02",
+  "locked_at": "2026-12-03",
   "disclaimer": "Not legal or tax advice - check the official source.",
   "sources": [
     {
@@ -80,6 +80,24 @@
       "name": "Inland Revenue - Tax residency status for individuals (183-day rule)",
       "source_url": "https://www.ird.govt.nz/international-tax/individuals/tax-residency-status-for-individuals",
       "checked_on": "2026-12-02"
+    },
+    {
+      "country": "NL",
+      "name": "IND - Required amounts income requirements (Highly skilled migrant thresholds, valid from 1 July 2026)",
+      "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "country": "NL",
+      "name": "NetherlandsWorldwide - Do I need a visa for the Netherlands (90-day short-stay boundary)",
+      "source_url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "country": "NL",
+      "name": "Ministry of Social Affairs and Employment (SZW) - Posted Workers compulsory duty to notify",
+      "source_url": "https://english.postedworkers.nl/topics/a/about-the-reporting-obligation",
+      "checked_on": "2026-12-03"
     }
   ]
 }

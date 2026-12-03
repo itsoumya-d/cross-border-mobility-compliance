@@ -265,6 +265,10 @@ public class ComplianceEngine {
             assessNewZealand(trip, start, docs, actions);
         }
 
+        if ("NL".equalsIgnoreCase(trip.destinationCountry())) {
+            assessNetherlands(trip, start, docs, actions);
+        }
+
         if (peRisk) {
             actions.add(new NextAction(
                 "Permanent-establishment review",
@@ -375,6 +379,64 @@ public class ComplianceEngine {
                 start.minusDays(30),
                 true,
                 "NZ_IRD_RESIDENCY_REVIEW"
+            ));
+        }
+    }
+
+    private void assessNetherlands(Trip trip, LocalDate start, List<String> docs, List<NextAction> actions) {
+        List<CountryRule> nlRules = packRegistry.getRules("NL");
+        docs.add("Netherlands Mobility & IND Compliance Dossier");
+
+        double shortStayLimit = ruleThreshold(nlRules, "NL-MFA-SHORT-STAY-90D-001");
+        if (trip.durationDays() <= shortStayLimit) {
+            actions.add(new NextAction(
+                "Netherlands short-stay clearance (<= " + Math.round(shortStayLimit) + " days)",
+                "Stays of " + Math.round(shortStayLimit) + " days or less follow NetherlandsWorldwide short-stay rules (https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required).",
+                "Short-stay clearance",
+                "Visa & immigration",
+                "TRAVELER",
+                start.minusDays(14),
+                false,
+                "NL_SHORT_STAY"
+            ));
+        } else {
+            actions.add(new NextAction(
+                "IND Highly Skilled Migrant (HSM) sponsorship review",
+                "Stays exceeding " + Math.round(shortStayLimit) + " days require an IND residence permit via a recognised sponsor (https://ind.nl/en/required-amounts-income-requirements).",
+                "IND HSM sponsorship",
+                "Visa & immigration",
+                "HR",
+                start.minusDays(35),
+                true,
+                "NL_HSM_SPONSORSHIP_REVIEW"
+            ));
+            double under30MonthlyFloor = ruleThreshold(nlRules, "NL-IND-HSM-UNDER30-SALARY-002");
+            double adultMonthlyFloor = ruleThreshold(nlRules, "NL-IND-HSM-30PLUS-SALARY-003");
+            if (trip.annualSalaryCents() > 0 && (trip.annualSalaryCents() / 1200.0) < under30MonthlyFloor) {
+                actions.add(new NextAction(
+                    "IND HSM salary floor check failed",
+                    "Monthly gross SV salary is below the IND under-30 floor (EUR " + Math.round(under30MonthlyFloor) + "/mo; 30+ floor EUR " + Math.round(adultMonthlyFloor) + "/mo, valid 1 Jul 2026: https://ind.nl/en/required-amounts-income-requirements).",
+                    "IND salary floor refusal",
+                    "Wage tax",
+                    "HR",
+                    start.minusDays(35),
+                    true,
+                    "NL_HSM_SALARY_BELOW_FLOOR"
+                ));
+            }
+        }
+
+        if (EU_PWN_DESTINATIONS.contains(trip.originCountry()) && !"NL".equalsIgnoreCase(trip.originCountry())) {
+            ruleThreshold(nlRules, "NL-SZW-POSTED-WORKERS-004");
+            actions.add(new NextAction(
+                "SZW Posted Workers online notification",
+                "EU/EEA/Swiss employers must register posted workers before arrival on the Dutch government portal and the Dutch client must verify it (https://english.postedworkers.nl/topics/a/about-the-reporting-obligation).",
+                "NL posted-worker notice",
+                TerminologyMap.toWorkflexTerm("PWN"),
+                "HR",
+                start.minusDays(5),
+                true,
+                "NL_POSTED_WORKERS_NOTIFY"
             ));
         }
     }
