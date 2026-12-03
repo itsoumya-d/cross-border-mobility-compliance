@@ -21,6 +21,7 @@ public class CountryPackRegistry {
         loadPack("US");
         loadPack("CA");
         loadPack("NZ");
+        loadPack("NL");
     }
 
     public synchronized void loadPack(String countryCode) {

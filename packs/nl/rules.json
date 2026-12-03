@@ -1,0 +1,52 @@
+{
+  "country": "NL",
+  "country_name": "Netherlands",
+  "regulatory_authorities": [
+    "Immigration and Naturalisation Service (IND)",
+    "Ministry of Foreign Affairs (NetherlandsWorldwide)",
+    "Ministry of Social Affairs and Employment (SZW Posted Workers)"
+  ],
+  "rules_as_of": "2026-12-03",
+  "rules": [
+    {
+      "id": "NL-MFA-SHORT-STAY-90D-001",
+      "decision": "Maximum short-stay threshold (90 days or less) before residence permit / MVV is required",
+      "metric": "max_short_stay_days",
+      "threshold_value": 90.0,
+      "category": "immigration_short_stay",
+      "source_url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required",
+      "checked_on": "2026-12-03",
+      "description": "Stays of 90 days or less fall under short-stay visa rules; stays exceeding 90 days require a residence permit (and MVV entry visa where applicable)."
+    },
+    {
+      "id": "NL-IND-HSM-UNDER30-SALARY-002",
+      "decision": "IND Highly Skilled Migrant gross monthly SV salary floor (younger than 30 years, valid from 1 July 2026)",
+      "metric": "min_monthly_gross_sv_eur_under30",
+      "threshold_value": 4357.0,
+      "category": "immigration_hsm_salary",
+      "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+      "checked_on": "2026-12-03",
+      "description": "Recognised sponsors employing a Highly Skilled Migrant younger than 30 years must pay at least EUR 4,357.00 gross SV salary per month excluding holiday allowance (valid 1 July 2026 through 31 December 2026)."
+    },
+    {
+      "id": "NL-IND-HSM-30PLUS-SALARY-003",
+      "decision": "IND Highly Skilled Migrant gross monthly SV salary floor (30 years or older, valid from 1 July 2026)",
+      "metric": "min_monthly_gross_sv_eur_30plus",
+      "threshold_value": 5942.0,
+      "category": "immigration_hsm_salary",
+      "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+      "checked_on": "2026-12-03",
+      "description": "Recognised sponsors employing a Highly Skilled Migrant aged 30 years or older must pay at least EUR 5,942.00 gross SV salary per month excluding holiday allowance (valid 1 July 2026 through 31 December 2026)."
+    },
+    {
+      "id": "NL-SZW-POSTED-WORKERS-004",
+      "decision": "Compulsory prior notification for foreign EU/EEA/Swiss employers posting workers to the Netherlands",
+      "metric": "prior_notification_mandatory",
+      "threshold_value": 1.0,
+      "category": "posted_worker_notification",
+      "source_url": "https://english.postedworkers.nl/topics/a/about-the-reporting-obligation",
+      "checked_on": "2026-12-03",
+      "description": "Foreign employers from EU, EEA, or Switzerland temporarily posting workers to the Netherlands must register in the online notification portal prior to starting the assignment, and the Dutch client must verify the notification."
+    }
+  ]
+}
