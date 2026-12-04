@@ -66,6 +66,7 @@ cd frontend && npm ci && npm run build
 - 2 controller MockMvc tests (status + next-actions)
 - 7 protocol unit tests (canonical hashing, proof validation, chain continuity, tamper detection)
 - 1 OIDC token validator test
+- 6 real-time context feature pipeline & 10-case eval suite tests (before: `0/10` missing -> after: `10/10` passing via `gradle test --no-daemon --tests "*ContextFeaturePipelineTest"`)
 
 ## Verifiable Compliance Audit Protocol
 
@@ -88,6 +89,22 @@ boolean isValid = protocol.verifyProof(proof, secretKey);
 
 ### Protocol Limits
 - Verifies deterministic commitment consistency and chain continuity in-memory; external distributed consensus anchors are not implemented in this reference layer.
+
+## Real-Time Context Feature Pipeline
+
+`ContextFeaturePipeline` resolves point-in-time cumulative stay history, 183-day Permanent Establishment headroom, and staleness TTL flags for downstream ML/decision scoring:
+
+- **Freshness SLA Enforcement:** Marks feature vectors stale when `nowEpochSeconds - updatedAtEpochSeconds > maxStalenessSeconds`.
+- **Measured Eval Suite (`gradle test --no-daemon --tests "*ContextFeaturePipelineTest"`):** `0/10` before implementation -> `10/10` fixed context cases passing after.
+
+```java
+ContextFeaturePipeline pipeline = new ContextFeaturePipeline();
+var summary = pipeline.evaluateEvalSuite(ContextFeaturePipeline.DEFAULT_EVAL_CASES);
+// summary.passed() == 10, summary.total() == 10
+```
+
+### Limits
+- Resolves synchronous in-memory snapshots via `sourceResolver`; remote Kafka/SQL stream materialization and asynchronous multi-store joins are not covered yet.
 
 ## Truthfulness boundary
 
