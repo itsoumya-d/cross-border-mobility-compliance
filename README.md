@@ -45,6 +45,24 @@ This repo ships a fix for both:
 - `CreditLedger.price()` returns a full transparent breakdown (base + compliance + documents) with an explanation string.
 - Angular `TravelerChecklistComponent` renders the next-action inbox with badge, due date and required flag.
 
+## Travel Entry Requirement Checker
+
+`TravelEntryChecker.assess(destinationCountry, durationDays)` answers, for any traveler, which duration-based entry and tax-presence rules in a country's pack a stay is within — before a booking is made:
+
+- Every duration-based rule in the pack is evaluated automatically: **11/11 duration controls across the 5 supported packs (SG, US, CA, NZ, NL)**. Salary floors, COMPASS points and notification duties are counted as skipped, never compared against a day count.
+- Each result carries its rule id, threshold in days, within/exceeds verdict, official `source_url` and `checked_on` date, so every verdict can be traced to its clause.
+- Blank or unsupported destinations and non-positive durations fail with a message saying what to pass next; a pack that fails to load is wrapped with the exact pack path to check.
+
+```java
+var assessment = new TravelEntryChecker().assess("SG", 61);
+// destinationCountry=SG, rulesChecked=1, nonDurationRulesSkipped=2
+// results().get(0): SG-IRAS-TAX-EXPOSURE-003, threshold 60 days, withinLimit=false, source iras.gov.sg
+```
+
+### Limits
+
+Duration rules only: it does not decide nationality-specific visa eligibility, does not file anything with an authority, and thresholds are pack data as of each rule's `checked_on` date — recheck the official source before relying on a verdict.
+
 ## Run
 
 ```bash
@@ -67,6 +85,7 @@ cd frontend && npm ci && npm run build
 - 7 protocol unit tests (canonical hashing, proof validation, chain continuity, tamper detection)
 - 1 OIDC token validator test
 - 6 real-time context feature pipeline & 10-case eval suite tests (before: `0/10` missing -> after: `10/10` passing via `gradle test --no-daemon --tests "*ContextFeaturePipelineTest"`)
+- 8 travel entry checker tests (normal, empty, malformed, boundary at the SG 60-day threshold, pack-load failure, monotonicity/source property, all-packs coverage: before `0/11` duration controls -> after `11/11` via `gradle test --no-daemon --tests "*TravelEntryCheckerTest"`)
 
 ## Verifiable Compliance Audit Protocol
 
