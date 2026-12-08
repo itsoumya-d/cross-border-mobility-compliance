@@ -119,6 +119,6 @@ class TravelEntryCheckerTest {
             assertTrue(assessment.rulesChecked() >= 1, country);
             totalDurationRules += assessment.rulesChecked();
         }
-        assertEquals(11, totalDurationRules);
+        assertEquals(13, totalDurationRules);
     }
 }

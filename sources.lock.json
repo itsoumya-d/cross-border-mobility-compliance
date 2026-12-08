@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locked_at": "2026-12-03",
+  "locked_at": "2026-12-08",
   "disclaimer": "Not legal or tax advice - check the official source.",
   "sources": [
     {
@@ -98,6 +98,24 @@
       "name": "Ministry of Social Affairs and Employment (SZW) - Posted Workers compulsory duty to notify",
       "source_url": "https://english.postedworkers.nl/topics/a/about-the-reporting-obligation",
       "checked_on": "2026-12-03"
+    },
+    {
+      "country": "GB",
+      "name": "UK Visas and Immigration - Standard Visitor permitted activities and 6-month stay",
+      "source_url": "https://www.gov.uk/standard-visitor",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "country": "GB",
+      "name": "UK Visas and Immigration - Skilled Worker visa salary threshold (GBP 41,700 or going rate)",
+      "source_url": "https://www.gov.uk/skilled-worker-visa/your-job",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "country": "GB",
+      "name": "HMRC - Statutory Residence Test (183-day automatic UK tax residence)",
+      "source_url": "https://www.gov.uk/tax-foreign-income/residence",
+      "checked_on": "2026-12-08"
     }
   ]
 }

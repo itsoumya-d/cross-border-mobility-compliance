@@ -1,0 +1,41 @@
+{
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "regulatory_authorities": [
+    "UK Home Office (UK Visas and Immigration)",
+    "HM Revenue and Customs (HMRC)"
+  ],
+  "rules_as_of": "2026-12-08",
+  "rules": [
+    {
+      "id": "GB-HO-STANDARD-VISITOR-180D-001",
+      "decision": "Standard Visitor maximum stay (up to 6 months / 180 days) before employer-sponsored Skilled Worker visa is required",
+      "metric": "max_standard_visitor_days",
+      "threshold_value": 180.0,
+      "category": "immigration_visitor",
+      "source_url": "https://www.gov.uk/standard-visitor",
+      "checked_on": "2026-12-08",
+      "description": "Visitors can usually stay in the UK for up to 6 months (180 days) for permitted business meetings or interviews, but cannot do paid or unpaid work for a UK company without sponsored work authorization."
+    },
+    {
+      "id": "GB-HO-SKILLED-WORKER-SALARY-002",
+      "decision": "UK Skilled Worker visa general minimum annual gross salary floor (GBP 41,700 per year or occupation going rate)",
+      "metric": "min_annual_gross_gbp",
+      "threshold_value": 41700.0,
+      "category": "immigration_skilled_worker_salary",
+      "source_url": "https://www.gov.uk/skilled-worker-visa/your-job",
+      "checked_on": "2026-12-08",
+      "description": "Applicants for a UK Skilled Worker visa must be paid at least GBP 41,700 per year or the occupation code going rate, whichever is higher."
+    },
+    {
+      "id": "GB-HMRC-SRT-AUTO-RESIDENT-183D-003",
+      "decision": "HMRC Statutory Residence Test 183-day automatic UK tax residency threshold in a tax year",
+      "metric": "hmrc_tax_residency_days",
+      "threshold_value": 183.0,
+      "category": "tax_exposure",
+      "source_url": "https://www.gov.uk/tax-foreign-income/residence",
+      "checked_on": "2026-12-08",
+      "description": "Spending 183 or more days in the UK during the tax year (6 April to 5 April) triggers automatic UK tax residence."
+    }
+  ]
+}

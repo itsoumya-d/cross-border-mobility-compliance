@@ -269,6 +269,10 @@ public class ComplianceEngine {
             assessNetherlands(trip, start, docs, actions);
         }
 
+        if ("GB".equalsIgnoreCase(trip.destinationCountry())) {
+            assessUnitedKingdom(trip, start, docs, actions);
+        }
+
         if (peRisk) {
             actions.add(new NextAction(
                 "Permanent-establishment review",
@@ -437,6 +441,63 @@ public class ComplianceEngine {
                 start.minusDays(5),
                 true,
                 "NL_POSTED_WORKERS_NOTIFY"
+            ));
+        }
+    }
+
+    private void assessUnitedKingdom(Trip trip, LocalDate start, List<String> docs, List<NextAction> actions) {
+        List<CountryRule> gbRules = packRegistry.getRules("GB");
+        docs.add("United Kingdom Mobility & UKVI Compliance Dossier");
+
+        double visitorLimit = ruleThreshold(gbRules, "GB-HO-STANDARD-VISITOR-180D-001");
+        if (trip.durationDays() <= visitorLimit) {
+            actions.add(new NextAction(
+                "UK Standard Visitor permitted business stay",
+                "Visits up to " + Math.round(visitorLimit) + " days (6 months) are limited to permitted business activities (meetings, interviews) and do not allow UK work (https://www.gov.uk/standard-visitor).",
+                "UK visitor clearance",
+                "Visa & immigration",
+                "TRAVELER",
+                start.minusDays(14),
+                false,
+                "GB_STANDARD_VISITOR"
+            ));
+        } else {
+            actions.add(new NextAction(
+                "UK Skilled Worker sponsorship review",
+                "Stays exceeding " + Math.round(visitorLimit) + " days or performing productive work require licensed Skilled Worker sponsorship (https://www.gov.uk/skilled-worker-visa/your-job).",
+                "UK Skilled Worker review",
+                "Visa & immigration",
+                "HR",
+                start.minusDays(35),
+                true,
+                "GB_SKILLED_WORKER_REVIEW"
+            ));
+            double annualFloorGbp = ruleThreshold(gbRules, "GB-HO-SKILLED-WORKER-SALARY-002");
+            if (trip.annualSalaryCents() > 0 && (trip.annualSalaryCents() / 100.0) < annualFloorGbp) {
+                actions.add(new NextAction(
+                    "UK Skilled Worker salary floor check failed",
+                    "Annual salary is below the Home Office general Skilled Worker floor of GBP " + Math.round(annualFloorGbp) + " (https://www.gov.uk/skilled-worker-visa/your-job).",
+                    "UK salary floor refusal",
+                    "Wage tax",
+                    "HR",
+                    start.minusDays(35),
+                    true,
+                    "GB_SKILLED_WORKER_SALARY_BELOW_FLOOR"
+                ));
+            }
+        }
+
+        double hmrcLimit = ruleThreshold(gbRules, "GB-HMRC-SRT-AUTO-RESIDENT-183D-003");
+        if (trip.durationDays() >= hmrcLimit) {
+            actions.add(new NextAction(
+                "HMRC 183-day Statutory Residence Test review",
+                "Spending " + Math.round(hmrcLimit) + " or more days in the UK triggers automatic UK tax residence under HMRC rules (https://www.gov.uk/tax-foreign-income/residence).",
+                "HMRC 183-day residency",
+                "Wage tax",
+                "HR",
+                start.minusDays(30),
+                true,
+                "GB_HMRC_SRT_REVIEW"
             ));
         }
     }
