@@ -18,6 +18,7 @@ A production-oriented reference for global-mobility compliance: A1 / Certificate
 | Canada | CA | Immigration, Refugees and Citizenship Canada (IRCC eTA 180-day visitor stay, IRPR Section 186(a) Business Visitor), Canada Revenue Agency (CRA 183-day Deemed Tax Residency) | 2026-12-01 |
 | New Zealand | NZ | Immigration New Zealand (INZ Business Visitor 90-day stay, Accredited Employer Work Visa), Inland Revenue (IRD 92-day short-stay exemption, 183-day tax residency rule) | 2026-12-02 |
 | Netherlands | NL | IND Highly Skilled Migrant salary floors (under-30 EUR 4,357/mo, 30+ EUR 5,942/mo valid 1 Jul 2026), NetherlandsWorldwide 90-day short-stay boundary, SZW Posted Workers mandatory notification | 2026-12-03 |
+| United Kingdom | GB | UKVI Standard Visitor 6-month (180-day) stay, Skilled Worker GBP 41,700/yr minimum salary floor, HMRC 183-day automatic Statutory Residence Test | 2026-12-08 |
 | European Union & EEA | DE, FR, NL, ES, IT, etc. | A1 / Certificate of Coverage (Regulation (EC) 883/2004), Posted Worker Notification (Directive 96/71/EC) | 2026-11-28 |
 
 ### Not covered yet
@@ -26,6 +27,7 @@ A production-oriented reference for global-mobility compliance: A1 / Certificate
 - Singapore Tech.Pass and ONE Pass specialized executive criteria are deferred to enterprise immigration counsel.
 - New Zealand bilateral Double Taxation Agreement (DTA) extensions to 183 days, the 275-day non-resident remote-visitor exception, and NZeTA visa-waiver country eligibility lists are not yet modeled in the rules engine.
 - Netherlands reduced IND orientation-year salary criterion (EUR 3,122/mo), EU Blue Card salary thresholds (EUR 5,942/mo standard, EUR 4,754/mo reduced), 30% expat ruling, and bilateral tax treaty PE tie-breakers are not yet modeled in the rules engine.
+- United Kingdom occupation-specific going-rate tables above GBP 41,700/yr, lower Skilled Worker transition discounts, Immigration Health Surcharge calculations, and HMRC sufficient ties tests are not yet modeled in the rules engine.
 
 ## Legal Disclaimer
 
@@ -81,6 +83,7 @@ cd frontend && npm ci && npm run build
 - 3 Canada IRCC/CRA country pack compliance tests
 - 4 New Zealand INZ/IRD country pack compliance and error-handling tests
 - 5 Netherlands IND/NetherlandsWorldwide/SZW country pack refusal and worked-example tests (before: 0/4 NL checks; after: 5/5 passing via `gradle test --no-daemon`)
+- 5 United Kingdom UKVI/HMRC country pack tests (`packs/gb/rules.json` as of 2026-12-08; before: `0/4` GB checks -> after: `5/5` via `gradle test --no-daemon --tests "*UnitedKingdomComplianceTest"`, `13/13` cross-pack duration checks)
 - 2 controller MockMvc tests (status + next-actions)
 - 7 protocol unit tests (canonical hashing, proof validation, chain continuity, tamper detection)
 - 1 OIDC token validator test
