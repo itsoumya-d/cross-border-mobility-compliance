@@ -128,6 +128,22 @@ var summary = pipeline.evaluateEvalSuite(ContextFeaturePipeline.DEFAULT_EVAL_CAS
 ### Limits
 - Resolves synchronous in-memory snapshots via `sourceResolver`; remote Kafka/SQL stream materialization and asynchronous multi-store joins are not covered yet.
 
+## Platform Environment Provisioning Guard
+
+`EnvironmentProvisioningGuard` validates declarative cloud environment manifests against active `CountryPackRegistry` residency packs, enforces production multi-replica/encryption/CPU bounds, reconciles module version drift (`CREATE`/`UPDATE`/`NOOP`), and produces deterministic `SHA-256` configuration digests:
+
+- **Guardrails & Drift Plan:** Blocks unsupported residency packs, deprecated modules, single-replica or unencrypted `PROD` specs, and node CPU quota breaches before applying changes.
+- **Measured Eval Suite (`gradle test --no-daemon --tests "*EnvironmentProvisioningGuardTest"`):** `2/12` unguarded baseline -> `12/12` fixed provisioning cases passing after guard enforcement.
+
+```java
+EnvironmentProvisioningGuard guard = new EnvironmentProvisioningGuard(new CountryPackRegistry());
+var summary = guard.evaluateEvalSuite(EnvironmentProvisioningGuard.DEFAULT_EVAL_CASES, moduleCatalog);
+// summary.baselinePassed() == 2, summary.passed() == 12, summary.total() == 12
+```
+
+### Guard Limits
+- Validates and plans deterministic module drift against in-memory catalogs and residency packs; live Terraform/OpenTofu state locking and cloud provider API calls are out of scope.
+
 ## Truthfulness boundary
 
 Rule set is deterministic and illustrative — it does not file A1/PWN applications with real authorities and does not constitute legal advice. Production filing requires licensed compliance counsel and integration with national portals (e.g. EasyGov.swiss for Switzerland, Altinn for Norway).
