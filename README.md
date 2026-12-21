@@ -65,6 +65,28 @@ var assessment = new TravelEntryChecker().assess("SG", 61);
 
 Duration rules only: it does not decide nationality-specific visa eligibility, does not file anything with an authority, and thresholds are pack data as of each rule's `checked_on` date — recheck the official source before relying on a verdict.
 
+## Resilient Credit Service
+
+`ResilientCreditService` (`src/main/java/com/soumyadebnath/mobility/compliance/ResilientCreditService.java`) wraps `CreditLedger.price()` with per-tenant locking, idempotency-key replay/conflict checks, pre-mutation persistence rollback, and conservation-invariant auditing:
+
+- **Idempotency & conflict detection**: Replaying the same `(tenantId, idempotencyKey)` and payload returns the original receipt (`replayed=true`) without double-charging; reusing a key with a different payload throws `IDEMPOTENCY_CONFLICT`.
+- **Transaction boundary & rollback**: The `PersistHook` executes before in-memory balance, version, or audit log state is mutated, and failures surface as `PERSIST_FAILED` (cause preserved) so retries succeed cleanly.
+- **Concurrency & conservation**: Per-tenant `ReentrantLock` serializes concurrent debits and `verifyConservation(tenantId)` verifies `initialBalance + sum(deltas) == balance`.
+
+```java
+var svc = new ResilientCreditService();
+svc.initTenant("acme", 200);
+var receipt = svc.chargeTrip(
+    new ResilientCreditService.ChargeRequest("acme", "trip-001", 14, true, true, false),
+    candidate -> repository.save(candidate)
+);
+boolean intact = svc.verifyConservation("acme"); // true
+```
+
+### Limits
+
+In-memory per-tenant locking only: distributed multi-node consensus, database row-level locking, and dead-letter retry queues are not modeled yet.
+
 ## Run
 
 ```bash
